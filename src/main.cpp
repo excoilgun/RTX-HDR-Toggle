@@ -1,7 +1,7 @@
 // RTX-HDR-Toggle.exe — RTX Video HDR 一键开关（原生实现）
 //
 // 单击：切换 开 <-> 关；参数 on / off 可固定状态。
-// 做的事和 RTX-HDR-Switch.cmd 完全一样（只认 NVIDIA App 目录里的 nvcpl.dll、
+// 只认 NVIDIA App 目录里的 nvcpl.dll、
 // 校验 NVIDIA 数字签名、严格 DLL 搜索顺序、只读状态判断），但全部在本进程内
 // 完成：不再启动 cmd / PowerShell、不再每次现场编译 C#，点击后约 0.1 秒生效。
 #include <windows.h>
@@ -728,7 +728,7 @@ int ActionFromArgs(PWSTR cmdLine) {
     std::wstring a = cmdLine ? cmdLine : L"";
     while (!a.empty() && (a.front() == L' ' || a.front() == L'\t' || a.front() == L'"')) a.erase(a.begin());
     while (!a.empty() && (a.back() == L' ' || a.back() == L'\t' || a.back() == L'"')) a.pop_back();
-    if (_wcsicmp(a.c_str(), L"on") == 0) return 1;   // same case-insensitive match as the old .cmd
+    if (_wcsicmp(a.c_str(), L"on") == 0) return 1;
     if (_wcsicmp(a.c_str(), L"off") == 0) return 2;
     return 0;
 }

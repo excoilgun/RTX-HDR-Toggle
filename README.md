@@ -9,7 +9,7 @@
 - **双击 exe**：在「开 ↔ 关」之间切换 RTX Video HDR。
 - **命令行参数**：`RTX-HDR-Toggle.exe on` 强制开启，`RTX-HDR-Toggle.exe off` 强制关闭（不区分大小写）；不带参数则切换。
 - **右下角提示窗**：显示当前结果（已开启 / 已关闭 / 失败原因），约 2.4 秒后自动消失；出错时显示 6 秒。
-- **单进程实现**：不启动 `cmd` / PowerShell，不在运行时编译 C#，也不再依赖旁边的 `.cmd` 脚本。
+- **单进程实现**：不启动 `cmd` / PowerShell，不在运行时编译 C#，单个 exe 即可运行。
 - **NVIDIA App / 驱动更新检测**：记住上次运行时的 NVIDIA App 版本和显卡驱动版本；两者任一变化时会弹出警告，列出旧版本 → 新版本，由你选择是否继续。首次运行只静默记录，不打扰。
 
 ## 系统要求
@@ -24,7 +24,7 @@
 2. 双击 `RTX-HDR-Toggle.exe` 即可切换；也可以右键固定到「开始」或任务栏。
 3. 需要固定状态时用参数：`RTX-HDR-Toggle.exe on` / `RTX-HDR-Toggle.exe off`。
 
-压缩包里同时附带 `RTX-HDR-Switch.cmd`（早期的 PowerShell 混合脚本版本）和 `RTX-HDR.ico`，仅作备用，正常运行只需要 exe。
+压缩包里附带 `RTX-HDR.ico`（图标文件），仅作备用，正常运行只需要 exe。
 
 退出码：`0` 成功，`1` 失败，`3` 在更新提示中选择了“否”（未做任何更改）。
 
@@ -87,7 +87,6 @@ cl /nologo /std:c++17 /O1 /MT /EHsc /utf-8 ^
 ```
 src/main.cpp                  全部源码（C++17，Win32 + GDI+）
 res/res.rc, res/app.ico       图标与版本资源
-legacy/RTX-HDR-Switch.cmd     早期 PowerShell 混合脚本版本（备用）
 build/build.bat               MSVC 构建脚本
 ```
 
