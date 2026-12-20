@@ -12,7 +12,7 @@ cl /nologo /std:c++17 /O1 /MT /EHsc /utf-8 ^
    src\main.cpp res\app.res /Fe:RTX-HDR-Toggle.exe ^
    /link /SUBSYSTEM:WINDOWS /MANIFEST:NO ^
    kernel32.lib user32.lib gdi32.lib advapi32.lib ole32.lib shell32.lib ^
-   crypt32.lib wintrust.lib gdiplus.lib || goto :fail
+   crypt32.lib wintrust.lib gdiplus.lib version.lib || goto :fail
 
 echo Built RTX-HDR-Toggle.exe
 exit /b 0
