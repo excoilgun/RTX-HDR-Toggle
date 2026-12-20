@@ -78,4 +78,4 @@ build/build.bat               MSVC 构建脚本
 
 ## 许可
 
-[MIT](LICENSE)
+本项目以 [GNU General Public License v3.0](LICENSE) 发布。你可以自由使用、修改和再分发；如果分发修改后的版本，需要同样以 GPL-3.0 开源并提供对应源码。
